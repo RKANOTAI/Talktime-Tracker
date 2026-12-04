@@ -1,10 +1,10 @@
 # État de livraison · 4 décembre 2026
 
-Prototype V1 0.1.1 construit et vérifié sur Windows avec Node.js 26.12.1, npm 11.20.0 et Chromium via Playwright. Runtime annoncé : Node 22 minimum ; les autres versions Node et macOS n’ont pas été exécutées dans cette livraison. Le correctif de calibration du 4 décembre est détaillé dans `CORRECTIF-0.1.1.md`.
+Prototype V1 0.2.1 construit et vérifié sur Windows avec Node.js 26.12.1, npm 11.20.0 et Chromium via Playwright. Runtime annoncé : Node 22 minimum ; les autres versions Node et macOS n’ont pas été exécutées dans cette livraison. Le correctif de calibration du 4 décembre est détaillé dans `CORRECTIF-0.1.1.md`.
 
 ## Tests automatisés
 
-**48 tests réussis, 0 échec.** `npm run build` valide la syntaxe des 20 fichiers JavaScript. Sept tests supplémentaires couvrent la calibration après une session terminée, son annulation et ses messages d’échec ; deux d’entre eux échouaient avant le correctif. `npm audit --omit=dev --audit-level=moderate` : **0 vulnérabilité signalée** lors de l’audit du 3 décembre ; les dépendances n’ont pas changé dans le correctif. Elles sont verrouillées par `package-lock.json`. Le client obs-websocket-js dépend de CryptoJS, dont npm signale l’arrêt du développement ; la dépendance est utilisée pour l’authentification standard v5, sans modification de son protocole.
+**53 tests réussis, 0 échec.** `npm run build` valide la syntaxe des 22 fichiers JavaScript. Le thème Salon ambré ajoute quatre vérifications : migration, paramètres visuels, invariance du comptage et sauvegarde des profils. Sept tests supplémentaires couvrent la calibration après une session terminée, son annulation et ses messages d’échec ; deux d’entre eux échouaient avant le correctif. `npm audit --omit=dev --audit-level=moderate` : **0 vulnérabilité signalée** lors de l’audit du 3 décembre ; les dépendances n’ont pas changé dans le correctif. Elles sont verrouillées par `package-lock.json`. Le client obs-websocket-js dépend de CryptoJS, dont npm signale l’arrêt du développement ; la dépendance est utilisée pour l’authentification standard v5, sans modification de son protocole.
 
 Les tests HTTP/WebSocket nécessitent la possibilité d’ouvrir des connexions locales en boucle locale.
 
@@ -26,6 +26,8 @@ Les tests HTTP/WebSocket nécessitent la possibilité d’ouvrir des connexions 
 Simulateur `npm run simulate` : 10 000 ms et 30 000 ms, silence de confirmation 350 ms, durée analysée 40 350 ms, aucun temps inconnu, parts 25/75 %.
 
 ## Interface dans Chromium
+
+Version 0.2.0 : thème Salon ambré inspecté à 1920 × 1080 sur une composition à deux caméras. Les cinq dispositions et le compteur individuel ont été vérifiés sans débordement horizontal, ainsi que l’aperçu classique/salon et le masquage indépendant du restant. La vue individuelle a aussi été vérifiée à 420 × 900. Le fond de l’overlay reste transparent. Les captures de référence et les compositions contenant ces images ne sont pas publiées.
 
 Mise à jour 0.1.1 : parcours Voix puis Bruit puis Appliquer vérifié après « Terminer ». L’aperçu dynamique a été contrôlé en décochant Noms : modification immédiate de l’iframe, configuration du stream conservée jusqu’au bouton Enregistrer, puis choix retrouvé après rechargement du dock.
 

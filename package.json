@@ -1,6 +1,6 @@
 {
   "name": "talktime-tracker",
-  "version": "0.1.1",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "Dock et overlay OBS locaux pour estimer le temps de parole",

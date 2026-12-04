@@ -79,7 +79,7 @@ export async function createApp({port=Number(process.env.PORT ?? 17890),dataDir=
     try {
       if(!hostOK(req) || !originOK(req)) return json(res,403,{error:'Origine ou hôte refusé'});
       const url=new URL(req.url,'http://127.0.0.1'), route=url.pathname;
-      if(route==='/health') return json(res,200,{ok:true,version:'0.1.1'});
+      if(route==='/health') return json(res,200,{ok:true,version:'0.2.1'});
       if(route==='/api/state' && req.method==='GET') return json(res,200,e.publicState());
       if(route.startsWith('/api/')) {
         if(!authorized(req)) return json(res,403,{error:'Accès opérateur requis'});
@@ -125,7 +125,7 @@ export async function createApp({port=Number(process.env.PORT ?? 17890),dataDir=
       }
       if(req.method!=='GET') return json(res,405,{error:'Méthode refusée'});
       if(route==='/favicon.ico') { res.writeHead(204); return res.end(); }
-      const files={'/control':'control.html','/':'control.html','/overlay':'overlay.html','/control.js':'control.js','/overlay.js':'overlay.js','/shared.js':'shared.js','/style.css':'style.css','/overlay.css':'overlay.css'};
+      const files={'/control':'control.html','/':'control.html','/overlay':'overlay.html','/control.js':'control.js','/overlay.js':'overlay.js','/shared.js':'shared.js','/themes.js':'themes.js','/style.css':'style.css','/overlay.css':'overlay.css'};
       const name=files[route]; if(!name) return json(res,404,{error:'Page introuvable'});
       let content=await fs.readFile(path.join(root,'public',name),'utf8');
       if(name==='control.html') content=content.replace('__CONTROL_TOKEN__',token);

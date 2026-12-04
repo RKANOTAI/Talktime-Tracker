@@ -96,7 +96,13 @@
     "opacity": 0.9,
     "border": "#34445c",
     "borderWidth": 1,
-    "radius": 20
+    "radius": 20,
+    "theme": "classic",
+    "salonTitle": "",
+    "accentA": "#eea76d",
+    "accentB": "#c9cb91",
+    "maxWidth": 1500,
+    "bottomOffset": 36
   },
   "profiles": {
     "Débat mixte": {
@@ -130,7 +136,13 @@
       "opacity": 0.9,
       "border": "#34445c",
       "borderWidth": 1,
-      "radius": 20
+      "radius": 20,
+      "theme": "classic",
+      "salonTitle": "",
+      "accentA": "#eea76d",
+      "accentB": "#c9cb91",
+      "maxWidth": 1500,
+      "bottomOffset": 36
     },
     "Temps et parts": {
       "layout": "compact",
@@ -163,7 +175,13 @@
       "opacity": 0.9,
       "border": "#34445c",
       "borderWidth": 1,
-      "radius": 20
+      "radius": 20,
+      "theme": "classic",
+      "salonTitle": "",
+      "accentA": "#eea76d",
+      "accentB": "#c9cb91",
+      "maxWidth": 1500,
+      "bottomOffset": 36
     },
     "Compte à rebours": {
       "layout": "horizontal",
@@ -196,7 +214,13 @@
       "opacity": 0.9,
       "border": "#34445c",
       "borderWidth": 1,
-      "radius": 20
+      "radius": 20,
+      "theme": "classic",
+      "salonTitle": "",
+      "accentA": "#eea76d",
+      "accentB": "#c9cb91",
+      "maxWidth": 1500,
+      "bottomOffset": 36
     },
     "Barre seule": {
       "layout": "bar",
@@ -229,7 +253,52 @@
       "opacity": 0.9,
       "border": "#34445c",
       "borderWidth": 1,
-      "radius": 20
+      "radius": 20,
+      "theme": "classic",
+      "salonTitle": "",
+      "accentA": "#eea76d",
+      "accentB": "#c9cb91",
+      "maxWidth": 1500,
+      "bottomOffset": 36
+    },
+    "Salon ambré": {
+      "layout": "horizontal",
+      "names": true,
+      "elapsed": true,
+      "remaining": true,
+      "percentage": true,
+      "bar": true,
+      "topic": true,
+      "speaking": true,
+      "alerts": true,
+      "silence": false,
+      "overlap": false,
+      "interruptions": false,
+      "session": false,
+      "turns": false,
+      "average": false,
+      "longest": false,
+      "utilization": false,
+      "disconnected": true,
+      "tenths": false,
+      "icons": true,
+      "animate": true,
+      "font": "Segoe UI",
+      "fontSize": 34,
+      "gap": 20,
+      "padding": 18,
+      "align": "center",
+      "background": "#261b13",
+      "opacity": 0.96,
+      "border": "#aa784e",
+      "borderWidth": 1,
+      "radius": 10,
+      "theme": "salon",
+      "salonTitle": "",
+      "accentA": "#efa66d",
+      "accentB": "#d9c58f",
+      "maxWidth": 1824,
+      "bottomOffset": 26
     }
   }
 }
