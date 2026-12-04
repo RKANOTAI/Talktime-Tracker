@@ -1,4 +1,5 @@
 import {esc,time,subscribe,stateLabel} from './shared.js';
+import {themePresets,themeNames} from './themes.js';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], token=$('meta[name=control-token]').content;
 let state,initialized=false,draftPeople=[],lastSources='',lastRestore='',toastTimer,audioContext,lastSound='',lastCalibrationHTML='';
 let overlayDraft=null,overlayRevision=0,lastPreviewPayload='';
@@ -27,6 +28,12 @@ function sendPreview(force=false) {
 }
 function previewChange(event) {
   if(!state || !event.target.matches('[data-overlay]')) return;
+  if(event.target.dataset.overlay==='theme') {
+    const preset=themePresets[event.target.value];
+    if(preset) for(const [key,value] of Object.entries(preset)) {
+      const field=$(`[data-overlay="${key}"]`);if(field) field.value=value;
+    }
+  }
   const draft=readOverlayControls();overlayDraft=JSON.stringify(draft)===JSON.stringify(state.config.overlay)?null:draft;
   overlayRevision++;sendPreview();
 }
@@ -41,7 +48,7 @@ async function saveSettings(form,extra={}) {
   Object.assign(config,extra); await api('settings',config); await refreshForms(); toast('Réglages enregistrés');
 }
 const overlayLabels={names:'Noms',elapsed:'Temps consommé',remaining:'Temps restant',percentage:'Part de parole',bar:'Barre de répartition',topic:'Nom du thème',speaking:'Indicateur de parole',alerts:'Alertes visuelles',silence:'Silence global',overlap:'Parole simultanée',interruptions:'Interruptions potentielles',session:'Durée de session',turns:'Nombre de prises de parole',average:'Durée moyenne',longest:'Plus longue prise',utilization:'Utilisation du budget',disconnected:'Indicateur de connexion perdue',tenths:'Dixièmes de seconde',icons:'Icône de parole',animate:'Animations légères'};
-const overlayFields={layout:['Disposition','select',{'horizontal':'Horizontale','vertical':'Verticale','compact':'Compacte','cards':'Deux cartes / N cartes','bar':'Barre seule'}],font:['Police','text'],fontSize:['Taille du texte (px)','number',0,180],gap:['Espacement (px)','number',0,200],padding:['Marge intérieure (px)','number',0,200],align:['Alignement','select',{start:'Début',center:'Centre',end:'Fin'}],background:['Couleur de fond','color'],opacity:['Opacité du fond (0 à 1)','number',0,1,0.05],border:['Couleur du contour','color'],borderWidth:['Épaisseur du contour','number',0,20],radius:['Arrondi (px)','number',0,200]};
+const overlayFields={theme:['Ambiance','select',themeNames],layout:['Disposition','select',{'horizontal':'Horizontale','vertical':'Verticale','compact':'Compacte','cards':'Deux cartes / N cartes','bar':'Barre seule'}],font:['Police','text'],fontSize:['Taille du texte (px)','number',0,180],maxWidth:['Largeur maximale (px)','number',320,3840],bottomOffset:['Distance du bas (px)','number',0,1000],accentA:['Accent de la première voix (Salon)','color'],accentB:['Accent de la seconde voix (Salon)','color'],gap:['Espacement (px)','number',0,200],padding:['Marge intérieure (px)','number',0,200],align:['Alignement','select',{start:'Début',center:'Centre',end:'Fin'}],background:['Couleur de fond','color'],opacity:['Opacité du fond (0 à 1)','number',0,1,0.05],border:['Couleur du contour','color'],borderWidth:['Épaisseur du contour','number',0,20],radius:['Arrondi (px)','number',0,200]};
 const alertLabels={enabled:'Toutes les alertes activées',sound:'Son dans le dock (facultatif)',cooldownMs:'Cooldown par type et personne (ms)',visibleMs:'Durée visible (ms)',budgetWarningsSec:'Avertissements de budget (secondes, séparées par virgules)',budgetLow:'Alerte budget faible',budgetExpired:'Alerte temps écoulé',overlap:'Alerte chevauchement prolongé',overlapMs:'Seuil de chevauchement (ms)',interruptions:'Alerte interruptions potentielles répétées',interruptionCount:'Nombre sur la fenêtre',windowMs:'Fenêtre des alertes (ms)',imbalance:'Alerte de déséquilibre',imbalancePercent:'Seuil de part de parole (%)',imbalanceMinSpeechMs:'Parole cumulée minimale (ms)'};
 const interruptLabels={incumbentMs:'Parole préalable minimale (ms)',overlapMs:'Chevauchement minimal (ms)',simultaneousMs:'Démarrage simultané : tolérance (ms)',takeoverMs:'Poursuite pour prise de tour (ms)',mergeMs:'Déduplication des épisodes (ms)',classifyTakeover:'Classifier les prises de tour potentielles'};
 function createFields() {

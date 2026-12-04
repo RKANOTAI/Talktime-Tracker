@@ -31,6 +31,11 @@
     "opacity": 0.9,
     "border": "#34445c",
     "borderWidth": 1,
-    "radius": 20
+    "radius": 20,
+    "theme": "classic",
+    "accentA": "#eea76d",
+    "accentB": "#c9cb91",
+    "maxWidth": 1500,
+    "bottomOffset": 36
   }
 }

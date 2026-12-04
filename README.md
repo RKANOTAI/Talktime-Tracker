@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/RKANOTAI/Talktime-Tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/RKANOTAI/Talktime-Tracker/actions/workflows/ci.yml)
 
-**Compteurs de temps de parole pour OBS Studio · version 0.1.1**
+**Compteurs de temps de parole pour OBS Studio · version 0.2.0**
 
 Application locale fonctionnelle : dock OBS, détection par niveaux audio, moteur partagé et overlays transparents. Pour 2 à 16 intervenants avec **une source OBS indépendante par personne**. Aucun logiciel à installer chez l’interlocuteur. Aucun audio enregistré par l’application.
 
@@ -89,13 +89,23 @@ Tous les overlays lisent un moteur unique. Recharger, cacher ou multiplier les B
 - **Automatisation** : enregistrement et/ou stream ; début au premier actif, fin au dernier. Un nouvel enregistrement peut créer une nouvelle session automatique après la précédente. Les commandes manuelles suspendent cette automatisation si la priorité manuelle est activée ; cliquer sur **Réarmer l’automatisation** pour la réactiver. Le traitement d’un budget épuisé conserve la priorité de l’opérateur.
 - **Exports automatiques facultatifs** : JSON + CSV dans `data/exports/` à l’arrêt de l’enregistrement ; la fin d’une session crée également une archive consultable dans le dock.
 
+## Ambiance Salon ambré
+
+Un habillage brun espresso, crème et cuivre, pensé pour un fond illustré chaleureux et une discussion à deux caméras. Dans **Overlay → Apparence → Ambiance**, choisir **Salon ambré** : l’aperçu change immédiatement, puis **Enregistrer l’overlay** applique le thème au stream.
+
+Les accents des deux voix, la largeur maximale et la distance du bas sont réglables. Le préréglage utilise 1824 px de large et 26 px de marge basse sur une source 1920 × 1080. Les cartes restent en bas de l’image, avec une indication discrète de parole. Tous les éléments existants restent indépendants.
+
+La variante URL `http://127.0.0.1:17890/overlay?theme=salon` force cette ambiance pour une seule Browser Source. Elle peut être combinée avec `participant=a` ou `layout=compact`. Le thème Classique reste disponible ; les anciens réglages sont conservés à la migration.
+
+Les images de référence utilisées pour le travail graphique ne sont pas incluses dans le dépôt ni dans les archives. Le thème est dessiné en HTML/CSS, sans image de fond ni service externe.
+
 ## Personnalisation et profils
 
 L’onglet Overlay permet d’activer séparément noms, deux temps, parts, barre, thème, indicateurs, alertes, silence, simultanéité, interruptions, prises de parole, moyenne, maximum, durée de session et utilisation du budget. Police locale, taille, marge, espacement, alignement, fond, opacité, contour, arrondi, icônes et animations sont réglables. Les chiffres ont une largeur fixe ; le texte « En parole » complète la couleur.
 
 Chaque changement est visible immédiatement dans **Aperçu en direct**. Le message « changements non enregistrés » indique un brouillon ; les Browser Sources du stream gardent leurs réglages enregistrés jusqu’au clic sur **Enregistrer l’overlay**. Ce bouton sauvegarde et diffuse l’apparence à tous les overlays. Pour sauvegarder un profil, enregistrer d’abord l’overlay. Recharger la page abandonne un brouillon non enregistré.
 
-Quatre profils sont fournis : **Débat mixte**, **Temps et parts**, **Compte à rebours**, **Barre seule**. Le dock peut sauvegarder/charger/supprimer vos profils. Le chargement d’un profil remplace les réglages d’affichage partagés ; les paramètres `layout` et `participant` restent propres à chaque URL.
+Cinq profils sont fournis pour une installation neuve : **Débat mixte**, **Temps et parts**, **Compte à rebours**, **Barre seule** et **Salon ambré**. Si vous conservez vos profils précédents, le sélecteur Ambiance permet aussi de choisir Salon ambré, puis de sauvegarder un nouveau profil. Le dock peut sauvegarder/charger/supprimer vos profils. Le chargement d’un profil remplace les réglages d’affichage partagés ; les paramètres `layout` et `participant` restent propres à chaque URL.
 
 Les mêmes profils sont livrés dans `profiles/`, et `config.example.json` ne contient aucun secret. Pour préparer une configuration à la main : arrêter le serveur, copier cet exemple vers `data/settings.json`, puis adapter les valeurs. Ne pas remplacer un fichier de réglages en cours d’utilisation.
 

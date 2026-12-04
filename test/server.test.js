@@ -104,3 +104,12 @@ test('démonstration isolée : refus de mélanger mesures synthétiques et OBS',
   await post('action',{action:'pause'});assert.equal((await post('action',{action:'demo'})).status,400);
   await post('action',{action:'reset-session'});assert.equal(app.e.demo,false);assert.equal(app.e.session.status,'ready');
 });
+test('thème Salon : sauvegarde et profils conservent les réglages visuels sans modifier les données audio',async t=>{
+  const {app,post,base}=await fixture(t);const sessionId=app.e.session.id;
+  assert.equal((await post('overlay',{theme:'salon',maxWidth:1824,bottomOffset:26,accentA:'#efa66d',accentB:'#d9c58f'})).status,200);
+  await post('profile',{action:'save',name:'Mon salon'});await post('overlay',{theme:'classic'});await post('profile',{action:'load',name:'Mon salon'});
+  const state=await(await fetch(base+'/api/state')).json();assert.equal(state.overlay.theme,'salon');assert.equal(state.overlay.bottomOffset,26);
+  assert.equal(app.e.session.id,sessionId);assert.equal(app.e.session.turns.length,0);
+  assert.equal((await post('overlay',{theme:'inconnu'})).status,400);
+  assert.equal((await fetch(base+'/themes.js')).status,200);
+});

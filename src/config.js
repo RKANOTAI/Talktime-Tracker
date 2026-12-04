@@ -1,3 +1,5 @@
+import {themePresets} from '../public/themes.js';
+
 export const defaults = {
   participants: [
     { id: 'a', name: 'Alice', color: '#58d6c6', sourceName: '', sourceUuid: '', budgetMs: 300000 },
@@ -22,6 +24,9 @@ defaults.profiles={
   'Compte à rebours':{...defaults.overlay,elapsed:false,percentage:false,bar:false},
   'Barre seule':{...defaults.overlay,layout:'bar',names:false,elapsed:false,remaining:false,topic:false,percentage:false,speaking:false,alerts:false}
 };
+Object.assign(defaults.overlay,{theme:'classic',accentA:themePresets.classic.accentA,accentB:themePresets.classic.accentB,maxWidth:1500,bottomOffset:36});
+for(const name of Object.keys(defaults.profiles)) defaults.profiles[name]={...defaults.overlay,...defaults.profiles[name]};
+defaults.profiles['Salon ambré']={...defaults.overlay,...themePresets.salon};
 const plain = v => v && typeof v === 'object' && !Array.isArray(v);
 export function merge(base, patch) {
   const out = structuredClone(base);
@@ -79,12 +84,16 @@ function checkDetection(d) {
   number(d.attackMs,0,3000,'activation'); number(d.releaseMs,0,5000,'tolérance'); number(d.staleMs,100,10000,'absence de mesure');
 }
 export function validateOverlay(o) {
+  // Old saved profiles and 0.1.1 clients receive the default appearance fields.
+  o=merge(defaults.overlay,o);
+  oneOf(o.theme,Object.keys(themePresets),'thème visuel');
   oneOf(o.layout,['horizontal','vertical','compact','cards','bar'],'disposition');
   oneOf(o.align,['start','center','end'],'alignement');
   for(const [k,v] of Object.entries(defaults.overlay)) if(typeof v==='boolean') checkBool(o[k],k);
-  for(const k of ['background','border']) if(!/^#[a-f\d]{6}$/i.test(o[k])) throw Error('Couleur invalide');
+  for(const k of ['background','border','accentA','accentB']) if(!/^#[a-f\d]{6}$/i.test(o[k])) throw Error('Couleur invalide');
   if(typeof o.font!=='string' || !/^[\w ,'-]{1,80}$/.test(o.font)) throw Error('Police invalide');
   for(const k of ['fontSize','gap','padding','radius']) number(o[k],0,k==='fontSize'?180:200,k);
   number(o.borderWidth,0,20,'bordure'); number(o.opacity,0,1,'opacité');
+  number(o.maxWidth,320,3840,'largeur maximale');number(o.bottomOffset,0,1000,'distance du bas');
   return structuredClone(o);
 }
