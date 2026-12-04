@@ -1,0 +1,29 @@
+{
+  "name": "talktime-tracker",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Dock et overlay OBS locaux pour estimer le temps de parole",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/check.js",
+    "simulate": "node scripts/simulate.js"
+  },
+  "dependencies": {
+    "obs-websocket-js": "5.0.8",
+    "ws": "8.23.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RKANOTAI/Talktime-Tracker.git"
+  },
+  "homepage": "https://github.com/RKANOTAI/Talktime-Tracker#readme",
+  "bugs": {
+    "url": "https://github.com/RKANOTAI/Talktime-Tracker/issues"
+  }
+}

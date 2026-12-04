@@ -1,0 +1,14 @@
+node_modules/
+data/
+**/obs-secret.json
+**/current.json
+**/settings.json
+*.log
+.env
+.env.*
+!.env.example
+*.tmp
+.playwright-cli/
+coverage/
+.DS_Store
+Thumbs.db
