@@ -33,6 +33,7 @@
     "borderWidth": 1,
     "radius": 10,
     "theme": "salon",
+    "salonTitle": "",
     "accentA": "#efa66d",
     "accentB": "#d9c58f",
     "maxWidth": 1824,

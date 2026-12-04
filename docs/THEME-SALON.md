@@ -10,6 +10,10 @@ Un habillage de temps de parole pour une scène de discussion chaleureuse : brun
 
 Le profil **Salon ambré** est également fourni pour les nouvelles installations. Une installation existante peut garder tous ses anciens profils et choisir simplement l’ambiance dans le menu. Le thème Classique reste disponible.
 
+## Titre personnalisé
+
+Dans **Overlay → Apparence → Titre de l’overlay (Salon, vide = masqué)**, saisir le titre de l’émission. Le texte change immédiatement dans l’aperçu ; cliquer sur **Enregistrer l’overlay** pour le conserver. Un champ vide masque le titre et sa décoration. Aucun slogan n’est imposé par défaut. Ce titre est indépendant du nom du thème de discussion.
+
 ## Placement pour deux caméras
 
 Pour une Browser Source 1920 × 1080 : largeur maximale de 1824 px, distance du bas de 26 px, texte de base de 34 px. Le bandeau apparaît au pied des caméras. Ajuster la distance du bas si votre scène contient déjà un pied de page, des sous-titres ou un autre habillage.

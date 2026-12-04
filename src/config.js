@@ -24,7 +24,7 @@ defaults.profiles={
   'Compte à rebours':{...defaults.overlay,elapsed:false,percentage:false,bar:false},
   'Barre seule':{...defaults.overlay,layout:'bar',names:false,elapsed:false,remaining:false,topic:false,percentage:false,speaking:false,alerts:false}
 };
-Object.assign(defaults.overlay,{theme:'classic',accentA:themePresets.classic.accentA,accentB:themePresets.classic.accentB,maxWidth:1500,bottomOffset:36});
+Object.assign(defaults.overlay,{theme:'classic',salonTitle:'',accentA:themePresets.classic.accentA,accentB:themePresets.classic.accentB,maxWidth:1500,bottomOffset:36});
 for(const name of Object.keys(defaults.profiles)) defaults.profiles[name]={...defaults.overlay,...defaults.profiles[name]};
 defaults.profiles['Salon ambré']={...defaults.overlay,...themePresets.salon};
 const plain = v => v && typeof v === 'object' && !Array.isArray(v);
@@ -87,6 +87,8 @@ export function validateOverlay(o) {
   // Old saved profiles and 0.1.1 clients receive the default appearance fields.
   o=merge(defaults.overlay,o);
   oneOf(o.theme,Object.keys(themePresets),'thème visuel');
+  if(typeof o.salonTitle!=='string' || o.salonTitle.length>120) throw Error('Titre de l’overlay invalide (120 caractères maximum)');
+  o.salonTitle=o.salonTitle.trim();
   oneOf(o.layout,['horizontal','vertical','compact','cards','bar'],'disposition');
   oneOf(o.align,['start','center','end'],'alignement');
   for(const [k,v] of Object.entries(defaults.overlay)) if(typeof v==='boolean') checkBool(o[k],k);

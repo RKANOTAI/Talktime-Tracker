@@ -50,3 +50,5 @@ body{padding-bottom:var(--bottomOffset,36px)}
 @media(max-width:850px){.theme-salon .people{gap:12px}.theme-salon .person{flex-wrap:wrap;min-height:88px;padding:14px}.theme-salon .numbers{gap:14px}.theme-salon .identity{min-width:80px}.theme-salon .caption{font-size:9px;letter-spacing:.09em}.theme-salon .name{font-size:19px}.theme-salon .elapsed{font-size:30px}.theme-salon .remaining{font-size:21px}.theme-salon .share{font-size:25px}.salon-title{font-size:17px}.salon-state{font-size:9px}.salon-heading{gap:12px}}
 @media(max-width:600px){.theme-salon .person{flex-wrap:nowrap}.salon-heading{flex-wrap:wrap;row-gap:6px}.salon-topic{max-width:65%;font-size:10px}.salon-state{display:none}.theme-salon .numbers{gap:10px}.theme-salon .part{min-width:0;padding-left:10px}.theme-salon .readout .caption{font-size:8px}.theme-salon .identity{min-width:0}.theme-salon .name{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.theme-salon .person:after{transition:none}}
+
+.salon-title{min-width:0;max-width:48%}.salon-copy{overflow:hidden;text-overflow:ellipsis}.salon-leaf{flex:none}.salon-heading.no-title .salon-topic{max-width:80%;text-align:left;margin-right:auto}

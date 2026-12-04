@@ -24,3 +24,10 @@ test('changer d’ambiance en cours de session ne modifie aucun temps ou interva
   const state=h.e.publicState();assert.equal(state.overlay.theme,'salon');
   assert.deepEqual(h.e.session,before);assert.deepEqual(state.participants.map(p=>p.speechMs),speech);
 });
+test('titre Salon facultatif : vide par défaut, texte personnalisé et longueur validée',()=>{
+  const legacy={...defaults.overlay};delete legacy.salonTitle;
+  assert.equal(validateOverlay(legacy).salonTitle,'');
+  assert.equal(validateOverlay({...legacy,salonTitle:'  Mon émission  '}).salonTitle,'Mon émission');
+  assert.equal(validateOverlay({...legacy,salonTitle:''}).salonTitle,'');
+  for(const salonTitle of [null,42,'x'.repeat(121)]) assert.throws(()=>validateOverlay({...legacy,salonTitle}));
+});

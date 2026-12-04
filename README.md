@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/RKANOTAI/Talktime-Tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/RKANOTAI/Talktime-Tracker/actions/workflows/ci.yml)
 
-**Compteurs de temps de parole pour OBS Studio · version 0.2.0**
+**Compteurs de temps de parole pour OBS Studio · version 0.2.1**
 
 Application locale fonctionnelle : dock OBS, détection par niveaux audio, moteur partagé et overlays transparents. Pour 2 à 16 intervenants avec **une source OBS indépendante par personne**. Aucun logiciel à installer chez l’interlocuteur. Aucun audio enregistré par l’application.
 
@@ -92,6 +92,8 @@ Tous les overlays lisent un moteur unique. Recharger, cacher ou multiplier les B
 ## Ambiance Salon ambré
 
 Un habillage brun espresso, crème et cuivre, pensé pour un fond illustré chaleureux et une discussion à deux caméras. Dans **Overlay → Apparence → Ambiance**, choisir **Salon ambré** : l’aperçu change immédiatement, puis **Enregistrer l’overlay** applique le thème au stream.
+
+Le champ **Titre de l’overlay (Salon, vide = masqué)** permet de définir un titre d’émission ; il est vide par défaut et ne dépend pas du nom du thème de discussion.
 
 Les accents des deux voix, la largeur maximale et la distance du bas sont réglables. Le préréglage utilise 1824 px de large et 26 px de marge basse sur une source 1920 × 1080. Les cartes restent en bas de l’image, avec une indication discrète de parole. Tous les éléments existants restent indépendants.
 

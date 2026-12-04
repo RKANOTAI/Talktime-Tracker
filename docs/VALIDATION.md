@@ -1,10 +1,10 @@
 # État de livraison · 4 décembre 2026
 
-Prototype V1 0.2.0 construit et vérifié sur Windows avec Node.js 26.12.1, npm 11.20.0 et Chromium via Playwright. Runtime annoncé : Node 22 minimum ; les autres versions Node et macOS n’ont pas été exécutées dans cette livraison. Le correctif de calibration du 4 décembre est détaillé dans `CORRECTIF-0.1.1.md`.
+Prototype V1 0.2.1 construit et vérifié sur Windows avec Node.js 26.12.1, npm 11.20.0 et Chromium via Playwright. Runtime annoncé : Node 22 minimum ; les autres versions Node et macOS n’ont pas été exécutées dans cette livraison. Le correctif de calibration du 4 décembre est détaillé dans `CORRECTIF-0.1.1.md`.
 
 ## Tests automatisés
 
-**52 tests réussis, 0 échec.** `npm run build` valide la syntaxe des 22 fichiers JavaScript. Le thème Salon ambré ajoute quatre vérifications : migration, paramètres visuels, invariance du comptage et sauvegarde des profils. Sept tests supplémentaires couvrent la calibration après une session terminée, son annulation et ses messages d’échec ; deux d’entre eux échouaient avant le correctif. `npm audit --omit=dev --audit-level=moderate` : **0 vulnérabilité signalée** lors de l’audit du 3 décembre ; les dépendances n’ont pas changé dans le correctif. Elles sont verrouillées par `package-lock.json`. Le client obs-websocket-js dépend de CryptoJS, dont npm signale l’arrêt du développement ; la dépendance est utilisée pour l’authentification standard v5, sans modification de son protocole.
+**53 tests réussis, 0 échec.** `npm run build` valide la syntaxe des 22 fichiers JavaScript. Le thème Salon ambré ajoute quatre vérifications : migration, paramètres visuels, invariance du comptage et sauvegarde des profils. Sept tests supplémentaires couvrent la calibration après une session terminée, son annulation et ses messages d’échec ; deux d’entre eux échouaient avant le correctif. `npm audit --omit=dev --audit-level=moderate` : **0 vulnérabilité signalée** lors de l’audit du 3 décembre ; les dépendances n’ont pas changé dans le correctif. Elles sont verrouillées par `package-lock.json`. Le client obs-websocket-js dépend de CryptoJS, dont npm signale l’arrêt du développement ; la dépendance est utilisée pour l’authentification standard v5, sans modification de son protocole.
 
 Les tests HTTP/WebSocket nécessitent la possibilité d’ouvrir des connexions locales en boucle locale.
 

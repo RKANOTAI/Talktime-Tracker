@@ -79,7 +79,7 @@ export async function createApp({port=Number(process.env.PORT ?? 17890),dataDir=
     try {
       if(!hostOK(req) || !originOK(req)) return json(res,403,{error:'Origine ou hôte refusé'});
       const url=new URL(req.url,'http://127.0.0.1'), route=url.pathname;
-      if(route==='/health') return json(res,200,{ok:true,version:'0.2.0'});
+      if(route==='/health') return json(res,200,{ok:true,version:'0.2.1'});
       if(route==='/api/state' && req.method==='GET') return json(res,200,e.publicState());
       if(route.startsWith('/api/')) {
         if(!authorized(req)) return json(res,403,{error:'Accès opérateur requis'});
